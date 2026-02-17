@@ -1,0 +1,45 @@
+# Secrets & credentials
+.env
+.env.*
+*.session
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+
+# Logs
+*.log
+logs/
+
+# Data (raw Telegram exports, potentially sensitive)
+data/raw/
+
+# SQLite databases
+*.db
+*.db-journal
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
