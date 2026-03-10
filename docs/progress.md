@@ -227,7 +227,58 @@
   - Balance visible : $6.80 (après trade test BTC)
   - Health checks et sync position actifs
 
+## 2026-02-19
+
+### Complété — Corrections bugs & amélioration robustness
+
+#### 1. Arrêt du bot
+- [x] Arrêt propre du processus bot (`pkill -f "python.*run_bot"`)
+
+#### 2. Correction bug Stop-Loss (`src/bot/exchange.py`)
+- [x] **Problème** : `stop_price` pouvait être de type `Decimal` → erreur `Unknown format code 'f'` sur `%.8f`
+- [x] **Fix** : Conversion explicite en `float` avant formatage à la ligne 214-229
+  ```python
+  stop_price_float = float(stop_price)
+  logger.info(..., stop_price_float, qty)
+  result = self._retry(..., coin, is_buy, qty, stop_price_float, ...)
+  ```
+
+#### 3. Amélioration Recovery (`src/bot/recovery.py`)
+- [x] **Nettoyage automatique des ORPHAN_DB** : Au démarrage, vérifie chaque position DB contre l'exchange
+  - Si position dans DB mais pas sur exchange → suppression automatique
+  - Exemple : CCUSDT, ANIMEUSDT supprimés car fermés sur l'exchange
+- [x] **Vérification des positions valides** : Affiche les positions toujours ouvertes sur l'exchange
+- [x] **Fonction `cleanup_orphaned_db_positions()`** : Pour cleanup périodique si besoin
+
+#### 4. Amélioration Sync (`src/bot/sync.py`)
+- [x] **Auto-fix activé par défaut** (`auto_fix=True`)
+- [x] **Suppression automatique des ORPHAN_DB** : Plus de positions fantômes dans la DB
+- [x] **Logging détaillée ORPHAN_EXCHANGE** : Affiche taille des positions oubliées
+
+#### 5. Tests
+- [x] Installation dépendances manquantes (`eth-account`, `hyperliquid-python-sdk`, `telethon`, etc.)
+- [x] **141 tests passent** ✅ (0 échecs, 0 warnings)
+
+#### 6. Redémarrage bot
+- [x] Bot relancé en testnet (`TESTNET=true`, `DRY_RUN=false`)
+- [x] **Recovery au démarrage** : 6 positions valides recoverées
+  - LAYERUSDT (50%), LINEAUSDT (75%), AAVEUSDT (75%), TRUMPUSDT (50%), POLYXUSDT (25%), MELANIAUSDT (50%)
+- [x] **ORPHAN_DB nettoyées** : CCUSDT, ANIMEUSDT supprimées
+- [x] **ORPHAN_EXCHANGE détectées** : 7 positions sur l'exchange non trackées (APT, BTC, USTC, ZORA, DOGE, AVNT, 2Z) — datent d'avant les corrections
+
+### État actuel
+- **Bot** : En cours d'exécution (testnet)
+- **PID** : 413323
+- **Capital** : $1000, levier 2x
+- **Positions ouvertes** : 6 (valides, recoverées)
+- **Mode** : Testnet (RESTE en testnet jusqu'à confirmation bug SL corrigé)
+
+### À vérifier lors du prochain check
+- [ ] Nouveau trade place correctement le Stop-Loss
+- [ ] Plus d'erreurs `Unknown format code 'f'`
+- [ ] ORPHAN_DB bien nettoyés au sync périodique
+- [ ] P&L cohérent avec les trades
+
 ### Prochaine étape
-- Monitorer 5-7 jours sur testnet
-- Vérifier : trades placés, TP/SL déclenchés, P&L cohérent
-- Luego : passer en mainnet (`TESTNET=false`)
+- Monitorer 24-48h pour confirmer fix SL
+- Puis : passer en mainnet (`TESTNET=false`) une fois confirmé

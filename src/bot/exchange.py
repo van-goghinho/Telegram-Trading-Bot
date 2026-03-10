@@ -215,16 +215,18 @@ class ExchangeClient:
         coin = self._format_pair(pair)
         qty = self._round_qty(coin, qty)
         is_buy = side == OrderSide.BUY
+        
+        stop_price_float = float(stop_price)
 
         logger.info(
             "Placing stop %s %s: stop_price=%.8f, qty=%.8f",
-            side.value, pair, stop_price, qty,
+            side.value, pair, stop_price_float, qty,
         )
 
         result = self._retry(
             self.exchange.order,
-            coin, is_buy, qty, stop_price,
-            {"trigger": {"isMarket": True, "triggerPx": str(stop_price), "tpsl": "sl"}},
+            coin, is_buy, qty, stop_price_float,
+            {"trigger": {"isMarket": True, "triggerPx": str(stop_price_float), "tpsl": "sl"}},
             reduce_only=True,
         )
         oid = _extract_oid(result)
@@ -234,7 +236,7 @@ class ExchangeClient:
             pair=pair,
             side=side,
             type=OrderType.STOP,
-            price=stop_price,
+            price=stop_price_float,
             qty=qty,
             status=OrderStatus.OPEN,
             filled_qty=0.0,

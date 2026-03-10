@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "Bash(source:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(du:*)",
+      "Bash(wc -l:*)",
+      "Bash(python:*)",
+      "Bash(ls:*)",
+      "Bash(test:*)",
+      "Bash(venv/bin/pip install:*)",
+      "Bash(venv/bin/python -m pytest:*)",
+      "Bash(sqlite3:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:hyperliquid.gitbook.io)",
+      "Bash(pip show:*)",
+      "WebSearch",
+      "WebFetch(domain:thedocumentation.org)",
+      "WebFetch(domain:docs.chainstack.com)",
+      "Bash(/home/debian/Telegram-Trading-Bot/venv/bin/pip install:*)",
+      "Bash(/home/debian/Telegram-Trading-Bot/venv/bin/python:*)",
+      "Bash(grep:*)",
+      "Bash(xargs:*)",
+      "Bash(apt list:*)",
+      "Bash(./venv/bin/python:*)",
+      "Bash(screen -S trading-bot -X hardcopy:*)"
+    ]
+  }
+}
